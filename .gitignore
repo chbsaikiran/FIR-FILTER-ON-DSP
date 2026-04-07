@@ -1,0 +1,41 @@
+# Build directories (Hexagon SDK preset outputs)
+android_fir_dsp/android_*/
+android_fir_dsp/hexagon_*/
+
+# CMake / Ninja build outputs (generic)
+**/CMakeFiles/
+**/CMakeCache.txt
+**/cmake_install.cmake
+**/build.ninja
+**/rules.ninja
+**/.ninja_deps
+**/.ninja_log
+**/compile_commands.json
+**/CopyOfCMakeCache.txt
+
+# Generated artifacts / staging
+**/ship/
+
+# QAIC-generated sources/headers in build dirs
+android_fir_dsp/android_ReleaseG_aarch64/fir_dsp*.c
+android_fir_dsp/android_ReleaseG_aarch64/fir_dsp*.h
+android_fir_dsp/hexagon_ReleaseG_toolv*/fir_dsp*.c
+android_fir_dsp/hexagon_ReleaseG_toolv*/fir_dsp*.h
+
+# Binaries
+*.so
+*.a
+*.o
+*.obj
+*.exe
+
+# Android deploy outputs / test vectors
+*.bin
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db

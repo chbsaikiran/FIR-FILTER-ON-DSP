@@ -1,0 +1,25 @@
+#ifndef FIR_DSP_IDL
+#define FIR_DSP_IDL
+
+#include "AEEStdDef.idl"
+#include "remote.idl"
+
+/** FastRPC interface: fixed-point FIR on CDSP; CPU handles file I/O and float conversion. */
+interface fir_dsp : remote_handle64 {
+
+    /** Load coefficients (Q15) and reset delay line. coeffsLen must be >= num_taps. */
+    AEEResult initCoeffs(in sequence<int16> coeffs, in int32 num_taps);
+
+    /**
+     * Filter one frame. in_frame / out_frame must hold at least frame_len samples.
+     * inter_precision_bits matches the CPU-side right-shift used after the MAC accumulator.
+     */
+    AEEResult processFrame(
+        in sequence<int16> in_frame,
+        rout sequence<int16> out_frame,
+        in int32 frame_len,
+        in int32 inter_precision_bits
+    );
+};
+
+#endif /* FIR_DSP_IDL */
